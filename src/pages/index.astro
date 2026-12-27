@@ -6,7 +6,7 @@ const stories = await getCollection("stories");
 
 const groupedStories = Object.groupBy(
   stories,
-  (story) => story.data.series ?? "シリーズ未分類"
+  (story) => story.data.arcs ?? "シリーズ未分類"
 );
 
 const seriesList = Object.entries(groupedStories);
@@ -43,7 +43,7 @@ const latestStories = [...stories]
         ))
       }
 
-      <a href="${import.meta.env.BASE_URL}series/">すべてのシリーズを見る</a>
+      <a href={`${import.meta.env.BASE_URL}series/`}>すべてのシリーズを見る</a>
     </section>
 -->
     <section>
@@ -65,7 +65,7 @@ const latestStories = [...stories]
         ))
       }
 
-      <a href="${import.meta.env.BASE_URL}series/">すべての物語を見る</a>
+      <a href={`${import.meta.env.BASE_URL}series/`}>すべての物語を見る</a>
     </section>
   </main>
 </BaseLayout>
