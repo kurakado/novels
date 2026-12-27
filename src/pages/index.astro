@@ -34,7 +34,7 @@ const latestStories = [...stories]
         seriesList.map(([seriesName, seriesStories]) => (
           <article>
             <h3>
-              <a href={`${import.meta.env.BASE_URL}series/${encodeURIComponent(seriesName)}/`}>
+              <a href={`${import.meta.env.BASE_URL}/series/${encodeURIComponent(seriesName)}/`}>
                 {seriesName}
               </a>
             </h3>
@@ -43,7 +43,7 @@ const latestStories = [...stories]
         ))
       }
 
-      <a href={`${import.meta.env.BASE_URL}series/`}>すべてのシリーズを見る</a>
+      <a href={`${import.meta.env.BASE_URL}/series/`}>すべてのシリーズを見る</a>
     </section>
 -->
     <section>
@@ -53,7 +53,7 @@ const latestStories = [...stories]
         latestStories.map((story) => (
           <article>
             <h3>
-              <a href={`${import.meta.env.BASE_URL}stories/${story.id}/`}>
+              <a href={`${import.meta.env.BASE_URL}/stories/${story.id}/`}>
                 {story.data.title}
               </a>
             </h3>
@@ -65,7 +65,7 @@ const latestStories = [...stories]
         ))
       }
 
-      <a href={`${import.meta.env.BASE_URL}series/`}>すべての物語を見る</a>
+      <a href={`${import.meta.env.BASE_URL}/series/`}>すべての物語を見る</a>
     </section>
   </main>
 </BaseLayout>

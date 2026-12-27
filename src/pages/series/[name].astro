@@ -35,7 +35,7 @@ const { seriesName, seriesStories } = Astro.props;
       seriesStories.map((story) => (
         <li>
           <h2>
-            <a href={`/stories/${story.id}/`}>
+            <a href={`${import.meta.env.BASE_URL}/stories/${story.id}/`}>
               {story.data.title}
             </a>
           </h2>
