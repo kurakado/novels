@@ -12,6 +12,7 @@ const series = defineCollection({
     title: z.string(),
     description: z.string(),
     order: z.number(),
+    published: z.boolean().default(true),
   }),
 });
 
@@ -26,6 +27,7 @@ const arcs = defineCollection({
     description: z.string(),
     series: reference("series"),
     order: z.number(),
+    published: z.boolean().default(true),
   }),
 });
 
@@ -43,6 +45,7 @@ const stories = defineCollection({
     arc: reference("arcs").optional(),
     episode: z.number(),
     label: z.string().optional(),
+    published: z.boolean().default(true),
   }),
 });
 

@@ -3,9 +3,16 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
 // 3つのコレクションを取得
-const seriesList = await getCollection("series");
-const arcs = await getCollection("arcs");
-const stories = await getCollection("stories");
+const seriesList = await getCollection(
+  "series",
+  ({ data }) => data.published
+);
+const arcs = await getCollection("arcs",
+  ({ data }) => data.published
+);
+const stories = await getCollection("stories",
+  ({ data }) => data.published
+);
 
 // シリーズごとに編と物語を紐付ける
 const displayData = seriesList
