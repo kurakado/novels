@@ -1,0 +1,97 @@
+
+/* シリーズ全体 */
+.series-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 14px;
+  border: 1px solid #e8e2d8;
+  background: #fffaf2;
+}
+
+/* シリーズ名 */
+.series-section h2 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e8d9bd;
+  color: #59452f;
+  font-size: 1.5rem;
+}
+
+/* シリーズの説明 */
+.series-section > p {
+  margin: 0 0 1rem;
+  color: #756957;
+}
+
+/* 編ごとの領域 */
+.arc-row {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e8e2d8;
+}
+
+.arc-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* 編のタイトルと各話リンク */
+.arc-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.arc-heading h3 {
+  margin: 0;
+  min-width: 140px;
+  font-size: 1.05rem;
+  color: #514536;
+}
+
+/* 各話リンク */
+.episodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.episode-link {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  background: #f0ece5;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #514536;
+  transition: background-color 0.2s;
+}
+
+.episode-link:hover {
+  background: #e2d8c8;
+}
+
+/* 編の説明 */
+.arc-description {
+  margin: 0.5rem 0 0;
+  color: #756f66;
+  font-size: 0.9rem;
+}
+
+/* スマートフォン向け */
+@media (max-width: 600px) {
+  .series-section {
+    padding: 1rem;
+  }
+
+  .series-section h2 {
+    font-size: 1.3rem;
+  }
+
+  .arc-heading {
+    gap: 0.6rem;
+  }
+
+  .arc-heading h3 {
+    min-width: 100%;
+  }
+}
