@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+// ① 作品ごとのページを生成する
+export async function getStaticPaths() {
+  const stories = await getCollection("stories");
+
+  return stories.map((story) => ({
+    params: { id: story.id },
+    props: { story },
+  }));
+}
+
+// ② ページに渡された作品データを取得する
+const { story } = Astro.props;
+
+// ③ Markdown本文を表示できる形式に変換する
+const { Content } = await render(story);
+
+// 同じ編の物語を取得して、話数順に並べる
+const allStories = await getCollection("stories");
+
+const arcStories = allStories
+  .filter((item) => item.data.arc?.id === story.data.arc?.id)
+  .sort((a, b) => a.data.episode - b.data.episode);
+
+// 現在の物語の位置を取得
+const currentIndex = arcStories.findIndex(
+  (item) => item.id === story.id
+);
+
+// 前後の物語
+const previousStory = arcStories[currentIndex - 1];
+const nextStory = arcStories[currentIndex + 1];
+---
+
+<BaseLayout title={`${story.data.title} | おはなしの森`}>
+  <article>
+    <h1>{story.data.title}</h1>
+
+    <p>{story.data.description}</p>
+    {story.data.author && <p>作者：{story.data.author}</p>}
+
+    <hr />
+
+    <div class="story-content">
+      <Content />
+    </div>
+
+    <hr />
+    <nav class="story-navigation">
+    {
+        previousStory && (
+        <a href={`/stories/${previousStory.id}/`}>
+            ← {previousStory.data.label}
+        </a>
+        )
+    }　
+
+    {
+        nextStory && (
+        <a href={`/stories/${nextStory.id}/`}>
+            {nextStory.data.label} →
+        </a>
+        )
+    }
+    </nav>
+    <a href="/series/">物語一覧に戻る</a>
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    line-height: 2;
+  }
+
+  .story-content {
+    margin: 40px 0;
+    font-size: 1.1rem;
+  }
+</style>

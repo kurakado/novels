@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+// 3つのコレクションを取得
+const seriesList = await getCollection("series");
+const arcs = await getCollection("arcs");
+const stories = await getCollection("stories");
+
+// シリーズごとに編と物語を紐付ける
+const displayData = seriesList
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((series) => {
+    const seriesArcs = arcs
+      .filter((arc) => arc.data.series.id === series.id)
+      .sort((a, b) => a.data.order - b.data.order);
+
+    return {
+      series,
+      arcs: seriesArcs.map((arc) => ({
+        arc,
+        stories: stories
+          .filter((story) => story.data.arc?.id === arc.id)
+          .sort(
+            (a, b) => a.data.episode - b.data.episode
+          ),
+      })),
+    };
+  });
+---
+
+<BaseLayout title="シリーズ一覧 | おはなしの森">
+  <h1>シリーズ一覧</h1>
+
+  {
+    displayData.map(({ series, arcs }) => (
+      <section class="series-section">
+        <h2>{series.data.title}</h2>
+        <p>{series.data.description}</p>
+
+        {arcs.map(({ arc, stories }) => (
+          <div class="arc-row">
+            <div class="arc-heading">
+              <h3>{arc.data.title}</h3>
+
+              <div class="episodes">
+                {stories.map((story) => (
+                  <a
+                    class="episode-link"
+                    href={`/stories/${story.id}/`}
+                  >
+                    {story.data.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <p class="arc-description">
+              {arc.data.description}
+            </p>
+          </div>
+        ))}
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .series-section {
+    margin-bottom: 2rem;
+  }
+
+  .arc-row {
+    padding: 1rem 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .arc-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .arc-heading h3 {
+    margin: 0;
+    min-width: 140px;
+  }
+
+  .episodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .episode-link {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    background: #f0f0f0;
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .episode-link:hover {
+    background: #ddd;
+  }
+
+  .arc-description {
+    margin: 0.5rem 0 0;
+    color: #666;
+    font-size: 0.9rem;
+  }
+</style>

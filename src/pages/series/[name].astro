@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const stories = await getCollection("stories");
+
+  const seriesNames = [
+    ...new Set(
+      stories.map((story) => story.data.series ?? "シリーズ未分類")
+    ),
+  ];
+
+  return seriesNames.map((name) => ({
+    params: { name },
+    props: {
+      seriesName: name,
+      seriesStories: stories.filter(
+        (story) => (story.data.series ?? "シリーズ未分類") === name
+      ),
+    },
+  }));
+}
+
+const { seriesName, seriesStories } = Astro.props;
+---
+
+<BaseLayout title={`${seriesName} | おはなしの森`}>
+  <h1>{seriesName}</h1>
+
+  <p>このシリーズの物語一覧です。</p>
+
+  <ul>
+    {
+      seriesStories.map((story) => (
+        <li>
+          <h2>
+            <a href={`/stories/${story.id}/`}>
+              {story.data.title}
+            </a>
+          </h2>
+          <p>{story.data.description}</p>
+          <small>作者：{story.data.author}</small>
+        </li>
+      ))
+    }
+  </ul>
+
+  <a href="/series/">シリーズ一覧に戻る</a>
+</BaseLayout>

@@ -1,0 +1,40 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const stories = await getCollection("stories");
+
+// シリーズ名ごとに作品をまとめる
+const groupedStories = Object.groupBy(
+  stories,
+  (story) => story.data.series ?? "シリーズ未分類"
+);
+---
+
+<BaseLayout title="物語一覧 | おはなしの森">
+  <h1>物語一覧</h1>
+
+  {
+    Object.entries(groupedStories).map(([seriesName, seriesStories]) => (
+      <section>
+        <h2>{seriesName}</h2>
+
+        <ul>
+          {seriesStories.map((story) => (
+            <li>
+              <h3>
+                <a href={`/stories/${story.id}/`}>
+                  {story.data.title}
+                </a>
+              </h3>
+
+              <p>{story.data.description}</p>
+              <small>作者：{story.data.author}</small>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>

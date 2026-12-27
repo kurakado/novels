@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const stories = await getCollection("stories");
+
+const groupedStories = Object.groupBy(
+  stories,
+  (story) => story.data.series ?? "シリーズ未分類"
+);
+
+const seriesList = Object.entries(groupedStories);
+
+const latestStories = [...stories]
+  .sort(
+    (a, b) =>
+      b.data.pubDate.getTime() - a.data.pubDate.getTime()
+  )
+  .slice(0, 5);
+---
+
+<BaseLayout title="おはなしの森">
+  <main>
+    <section>
+      <h1>おはなしの森</h1>
+      <p>親子で楽しむ、小さな物語の図書館。</p>
+    </section>
+
+<!--
+    <section>
+      <h2>シリーズから探す</h2>
+
+      {
+        seriesList.map(([seriesName, seriesStories]) => (
+          <article>
+            <h3>
+              <a href={`/series/${encodeURIComponent(seriesName)}/`}>
+                {seriesName}
+              </a>
+            </h3>
+            <p>{seriesStories.length}作品</p>
+          </article>
+        ))
+      }
+
+      <a href="/series/">すべてのシリーズを見る</a>
+    </section>
+-->
+    <section>
+      <h2>新着の物語</h2>
+
+      {
+        latestStories.map((story) => (
+          <article>
+            <h3>
+              <a href={`/stories/${story.id}/`}>
+                {story.data.title}
+              </a>
+            </h3>
+            <p>{story.data.description}</p>
+            <small>
+              {story.data.pubDate.toLocaleDateString("ja-JP")}
+            </small>
+          </article>
+        ))
+      }
+
+      <a href="/series/">すべての物語を見る</a>
+    </section>
+  </main>
+</BaseLayout>

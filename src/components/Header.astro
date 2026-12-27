@@ -1,0 +1,31 @@
+---
+interface Props {
+  siteName: string;
+}
+
+const { siteName } = Astro.props;
+---
+
+<header>
+  <nav>
+    <a href="/">{siteName}</a>
+    <a href="/about">このサイトについて</a>
+  </nav>
+</header>
+
+<style>
+  header {
+    padding: 16px;
+    background: #704214;
+  }
+
+  nav {
+    display: flex;
+    gap: 24px;
+  }
+
+  a {
+    color: white;
+    text-decoration: none;
+  }
+</style>
