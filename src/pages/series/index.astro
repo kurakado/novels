@@ -47,7 +47,7 @@ const displayData = seriesList
                 {stories.map((story) => (
                   <a
                     class="episode-link"
-                    href={`/stories/${story.id}/`}
+                    href={`${import.meta.env.BASE_URL}stories/${story.id}/`}
                   >
                     {story.data.label}
                   </a>

@@ -52,7 +52,7 @@ const nextStory = arcStories[currentIndex + 1];
     <nav class="story-navigation">
     {
         previousStory && (
-        <a href={`/stories/${previousStory.id}/`}>
+        <a href={`${import.meta.env.BASE_URL}stories/${previousStory.id}/`}>
             ← {previousStory.data.label}
         </a>
         )
@@ -60,13 +60,13 @@ const nextStory = arcStories[currentIndex + 1];
 
     {
         nextStory && (
-        <a href={`/stories/${nextStory.id}/`}>
+        <a href={`${import.meta.env.BASE_URL}stories/${nextStory.id}/`}>
             {nextStory.data.label} →
         </a>
         )
     }
     </nav>
-    <a href="/series/">物語一覧に戻る</a>
+    <a href="${import.meta.env.BASE_URL}series/">物語一覧に戻る</a>
   </article>
 </BaseLayout>
 
