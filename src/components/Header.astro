@@ -8,8 +8,8 @@ const { siteName } = Astro.props;
 
 <header>
   <nav>
-    <a href="/">{siteName}</a>
-    <a href="/about">このサイトについて</a>
+    <a href={`${import.meta.env.BASE_URL}/`}>{siteName}</a>
+    <a href={`${import.meta.env.BASE_URL}/about`}>このサイトについて</a>
   </nav>
 </header>
 
