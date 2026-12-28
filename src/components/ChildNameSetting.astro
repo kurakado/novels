@@ -1,0 +1,99 @@
+
+---
+---
+
+<div class="child-name-setting">
+  <label for="child-name">物語の中での呼び名</label>
+  <div class="input-row">
+    <input
+      id="child-name"
+      type="text"
+      maxlength="20"
+      placeholder="例：すーちゃん"
+    />
+    <button id="save-child-name" type="button">保存</button>
+  </div>
+  <p id="save-message" aria-live="polite"></p>
+</div>
+
+<script>
+  import {
+    getChildName,
+    saveChildName,
+  } from "../scripts/child-name";
+
+  const input = document.querySelector<HTMLInputElement>("#child-name");
+  const button = document.querySelector<HTMLButtonElement>(
+    "#save-child-name"
+  );
+  const message = document.querySelector<HTMLParagraphElement>(
+    "#save-message"
+  );
+
+  if (input && button && message) {
+    input.value = getChildName();
+
+    button.addEventListener("click", () => {
+      const name = input.value.trim();
+
+      if (!name) {
+        message.textContent = "呼び名を入力してください。";
+        return;
+      }
+
+      saveChildName(name);
+      location.reload();
+    });
+  }
+</script>
+
+<style>
+  .child-name-setting {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid #e5e0d8;
+    border-radius: 10px;
+    background: #fffaf2;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+  }
+
+  button {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background: #75634d;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  button:hover {
+    background: #5e4d39;
+  }
+
+  #save-message {
+    min-height: 1.2em;
+    margin: 0.5rem 0 0;
+    color: #52734d;
+    font-size: 0.85rem;
+  }
+</style>

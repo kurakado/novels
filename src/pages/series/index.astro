@@ -43,13 +43,13 @@ const displayData = seriesList
   {
     displayData.map(({ series, arcs }) => (
       <section class="series-section">
-        <h2>{series.data.title}</h2>
-        <p>{series.data.description}</p>
+        <h2 data-child-name>{series.data.title}</h2>
+        <p data-child-name>{series.data.description}</p>
 
         {arcs.map(({ arc, stories }) => (
           <div class="arc-row">
             <div class="arc-heading">
-              <h3>{arc.data.title}</h3>
+              <h3 data-child-name>{arc.data.title}</h3>
 
               <div class="episodes">
                 {stories.map((story) => (
@@ -63,7 +63,7 @@ const displayData = seriesList
               </div>
             </div>
 
-            <p class="arc-description">
+            <p data-child-name class="arc-description">
               {arc.data.description}
             </p>
           </div>

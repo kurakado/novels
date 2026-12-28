@@ -1,3 +1,4 @@
+
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
@@ -37,9 +38,9 @@ const nextStory = arcStories[currentIndex + 1];
 
 <BaseLayout title={`${story.data.title} | おはなしの森`}>
   <article>
-    <h1>{story.data.title}</h1>
+    <h1 data-child-name>{story.data.title}</h1>
 
-    <p>{story.data.description}</p>
+    <p data-child-name>{story.data.description}</p>
     {story.data.author && <p>作者：{story.data.author}</p>}
 
     <hr />
@@ -49,23 +50,25 @@ const nextStory = arcStories[currentIndex + 1];
     </div>
 
     <hr />
-    <nav class="story-navigation">
-    {
-        previousStory && (
-        <a href={`${import.meta.env.BASE_URL}/stories/${previousStory.id}/`}>
-            ← {previousStory.data.label}
-        </a>
-        )
-    }　
 
-    {
-        nextStory && (
-        <a href={`${import.meta.env.BASE_URL}/stories/${nextStory.id}/`}>
-            {nextStory.data.label} →
-        </a>
+    <nav class="story-navigation">
+      {
+        previousStory && (
+          <a href={`${import.meta.env.BASE_URL}/stories/${previousStory.id}/`}>
+            ← {previousStory.data.label}
+          </a>
         )
-    }
+      }
+
+      {
+        nextStory && (
+          <a href={`${import.meta.env.BASE_URL}/stories/${nextStory.id}/`}>
+            {nextStory.data.label} →
+          </a>
+        )
+      }
     </nav>
+
     <a href={`${import.meta.env.BASE_URL}/series/`}>物語一覧に戻る</a>
   </article>
 </BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import "../scripts/child-name";
 
 const stories = await getCollection("stories");
 
@@ -52,12 +53,12 @@ const latestStories = [...stories]
       {
         latestStories.map((story) => (
           <article>
-            <h3>
+            <h3 data-child-name>
               <a href={`${import.meta.env.BASE_URL}/stories/${story.id}/`}>
                 {story.data.title}
               </a>
             </h3>
-            <p>{story.data.description}</p>
+            <p data-child-name>{story.data.description}</p>
             <small>
               {story.data.pubDate.toLocaleDateString("ja-JP")}
             </small>

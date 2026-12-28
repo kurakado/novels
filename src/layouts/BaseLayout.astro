@@ -1,6 +1,9 @@
+
 ---
 import Header from "../components/Header.astro";
+import ChildNameSetting from "../components/ChildNameSetting.astro";
 import "../styles/global.css";
+
 
 interface Props {
   title: string;
@@ -13,10 +16,12 @@ const { title } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>{title}</title>
+    <title data-child-name>{title}</title>
   </head>
   <body>
     <Header siteName="おはなしの森" />
+
+    <ChildNameSetting />
 
     <main>
       <slot />
@@ -27,4 +32,9 @@ const { title } = Astro.props;
     </footer>
   </body>
 </html>
+<script>
+  import { applyChildName } from "../scripts/child-name";
 
+  // ページ内の名前置換を実行
+  applyChildName();
+</script>
