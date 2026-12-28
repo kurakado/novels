@@ -1,6 +1,6 @@
 
 const STORAGE_KEY = "novels-child-name";
-const DEFAULT_NAME = "鈴ちゃん";
+const DEFAULT_NAME = "○○ちゃん";
 
 /**
  * 保存されている呼び名を取得する
